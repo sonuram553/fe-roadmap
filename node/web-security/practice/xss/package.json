@@ -1,0 +1,9 @@
+{
+  "name": "xss-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stored, reflected, DOM-based and postMessage XSS against a local bank site, with escaping, HttpOnly, CSP, origin checks, frame-ancestors and COOP to switch on",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

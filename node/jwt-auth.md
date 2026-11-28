@@ -433,11 +433,11 @@ option has a catch.
 | --- | --- | --- | --- |
 | `localStorage` | **yes** | no | nothing — and that's the problem |
 | Memory (a JS variable) | only while the page is open | no | a refresh call on every page load |
-| `httpOnly` cookie | no | yes | CSRF protection — [csrf.md](web-security/csrf.md) |
+| `httpOnly` cookie | no | yes | CSRF protection — [03-csrf.md](web-security/03-csrf.md) |
 
 `localStorage` is the default choice in tutorials and the weakest one: any
 injected script — including one from a transitive npm dependency — reads the
-token and sends it anywhere. See [xss.md](web-security/xss.md).
+token and sends it anywhere. See [01-xss.md](web-security/01-xss.md).
 
 Putting the token in an `httpOnly` cookie fixes that, but notice what you've
 built: a credential the browser attaches automatically, which needs `SameSite`

@@ -45,7 +45,7 @@ Two consequences fall straight out of that:
 
 - **CORS is not a defense against anything happening on your server.** The
   side effect already happened. That's exactly why CORS is not a CSRF
-  defense — see [csrf.md](csrf.md).
+  defense — see [03-csrf.md](03-csrf.md).
 - **A CORS error is not your API rejecting the caller.** Your handler
   probably ran and returned `200`. The block is downstream, in the browser,
   and only in the browser — `curl` and server-to-server calls never see it.
@@ -214,7 +214,7 @@ refused never reaches your handler at all. That's why a JSON-bodied
 cross-origin POST is harder to abuse than a form-encoded one — but treat it
 as a side effect, not a defense, for two reasons. A simple request never
 preflights in the first place, so the entire CSRF shape sails past
-untouched (see [csrf.md](csrf.md)). And the JSON content-type is only
+untouched (see [03-csrf.md](03-csrf.md)). And the JSON content-type is only
 protective if you *enforce* it: an attacker sends
 
 ```
@@ -371,7 +371,7 @@ substring.
 | Question | Answer |
 | --- | --- |
 | Does CORS stop the request reaching my server? | No — only preflight refusal does, and only for non-simple requests |
-| Does it protect against CSRF? | No — see [csrf.md](csrf.md) |
+| Does it protect against CSRF? | No — see [03-csrf.md](03-csrf.md) |
 | Can `*` be used with cookies? | No — name the origin explicitly |
 | Why can't my JS read `X-Request-Id`? | Not on the safelist — add `Access-Control-Expose-Headers` |
 | Why does `curl` work but the browser doesn't? | CORS is enforced by browsers only |
@@ -379,6 +379,6 @@ substring.
 
 ---
 
-See [csrf.md](csrf.md) for what CORS doesn't stop, [csp.md](csp.md) for
+See [03-csrf.md](03-csrf.md) for what CORS doesn't stop, [02-csp.md](02-csp.md) for
 restricting where your page may send data, and
-[clickjacking.md](clickjacking.md) for framing.
+[04-clickjacking.md](04-clickjacking.md) for framing.

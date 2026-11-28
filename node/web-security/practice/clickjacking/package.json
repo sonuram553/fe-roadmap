@@ -1,0 +1,9 @@
+{
+  "name": "clickjacking-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An invisible iframe over a decoy button, with frame-ancestors and SameSite to switch on",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

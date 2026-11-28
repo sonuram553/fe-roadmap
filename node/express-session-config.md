@@ -342,7 +342,7 @@ cookie: {
 | --- | --- | --- |
 | `httpOnly: true` | JavaScript on the page can't read the ticket | injected script steals it and logs in as the user, anywhere |
 | `secure: true` | only send it over HTTPS | the ticket travels in the clear; anyone on the café wifi has it |
-| `sameSite: "lax"` | other websites can't make the browser send it | another site can act as your user (see [csrf.md](web-security/csrf.md)) |
+| `sameSite: "lax"` | other websites can't make the browser send it | another site can act as your user (see [03-csrf.md](web-security/03-csrf.md)) |
 | `maxAge` | how long before the browser bins it | leave it out and the ticket dies when the browser closes |
 | `path: "/"` | which URLs it's sent to; the default is fine | — |
 | `domain` | **leave it out** | setting `.example.com` shares the ticket with every subdomain you own |

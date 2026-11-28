@@ -47,30 +47,48 @@ lives entirely on the *attacker's* site. All CSRF needs is a state-changing
 endpoint that trusts ambient cookies without also verifying the request
 actually originated from the app itself.
 
-**The example above no longer fires as written.** Browsers now default to
-`SameSite=Lax`, so that cross-site POST arrives with no cookie at all — it
-is the textbook illustration of the mechanism, not a live exploit. It still
-bites where a cookie is explicitly `SameSite=None` (embedded widgets,
-cross-domain SSO), or where a `GET` endpoint mutates state.
-
-That is what separates it from [xss.md](xss.md): there the attacker's *code*
+That is what separates it from [01-xss.md](01-xss.md): there the attacker's *code*
 runs in your origin, here only their *request* does.
 
 ## Mitigations
 
-- **`SameSite` cookies** — the modern, mostly-automatic fix. Controls
-  whether a cookie is sent on a cross-site request at all:
+- **`SameSite` cookies.** `SameSite` is a cookie setting. It controls
+  whether the cookie is sent when a request **starts on a different site**.
 
-  | Value | Sent on cross-site navigation? | Sent on cross-site `<form>`/`fetch`? |
-  | --- | --- | --- |
-  | `Strict` | never | never |
-  | `Lax` (default in modern browsers) | only top-level GET navigations | no |
-  | `None` (+ `Secure` required) | yes | yes |
+  ```
+  Set-Cookie: session=abc123; HttpOnly; Secure; SameSite=Lax
+  ```
 
-  `Lax` alone kills the classic auto-submitting-POST-form attack above,
-  because the cross-site POST simply arrives with no cookie. It doesn't
-  help if your app changes state on a `GET` (another reason `GET` must
-  never mutate).
+  A *site* is the scheme plus the domain you register, like
+  `https://bank.com`. So `app.bank.com` and `api.bank.com` are the same
+  site, even though they're different origins. `bank.com` and `evil.com`
+  are different sites. The browser checks which site the user was on when
+  the request started and compares it with the cookie's site.
+
+  Say you're logged into `bank.com` and then visit `evil.com`:
+
+  - **`Strict`:** the cookie is never sent if the request started on
+    another site. Even clicking a link to `bank.com` from an email arrives
+    logged out at first. It's the safest setting, but it can annoy users.
+  - **`Lax`:** the cookie is sent only when the whole tab navigates to
+    `bank.com` with a GET, like clicking a link. It isn't sent with
+    `evil.com`'s hidden form POST, an iframe, an `<img>` or a `fetch`.
+    Links still arrive logged in, and the forged form above arrives with
+    no cookie.
+  - **`None`:** the cookie is always sent, and it must also be `Secure`.
+    Use it only for cookies that need to work while your site is embedded
+    somewhere else, such as widgets or cross-domain sign-in. It makes CSRF
+    possible again, so pair it with a CSRF token.
+
+  **If you don't set it**, Chrome and Edge treat the cookie as `Lax`.
+  Firefox and Safari don't. They still send the cookie on a cross-site form
+  POST, so the example above works there. Always set it yourself.
+
+  **What it doesn't cover.** Same site isn't the same as same origin.
+  Another subdomain of yours, like a user-uploads subdomain, counts as the
+  same site, so a request from there still gets the cookie. And under
+  `Lax`, a GET endpoint that changes data can still be triggered by a link,
+  which is another reason a GET should never change anything.
 
 - **CSRF tokens (synchronizer token pattern).** Server generates a random
   token per session (or per form), embeds it in the page, and requires it
@@ -85,13 +103,6 @@ runs in your origin, here only their *request* does.
   ```js
   if (req.body._csrf !== req.session.csrfToken) return res.status(403).end();
   ```
-
-- **Double-submit cookie.** A stateless variant: send the token both as a
-  cookie and as a request header/body field; the server just checks they
-  match. Cheaper than server-side storage, slightly weaker (relies on the
-  attacker not being able to set/read that cookie, which holds under
-  same-origin but breaks if the site has a subdomain injection
-  vulnerability).
 
 - **Check `Origin`/`Referer`** on state-changing requests as a
   belt-and-suspenders layer — reject if it's not your own origin. Not
@@ -108,22 +119,15 @@ runs in your origin, here only their *request* does.
 
 ## Gotchas
 
-- **`SameSite=Lax` is now the browser default** for cookies that don't set
-  it explicitly — don't rely on that silently; set it yourself so intent
-  is visible and consistent across browsers/versions.
-- **A CSRF token stored in a `SameSite=None` cookie is not itself
-  protected** — `SameSite` and CSRF tokens are complementary, not
-  redundant; keep both if you must support cross-site requests (e.g. an
-  embedded widget).
 - **CORS is not a CSRF defense.** CORS controls whether *JavaScript on
   another origin can read the response* — it says nothing about whether
   the browser sends the request in the first place. A `<form>` POST
-  happens regardless of your CORS headers — see [cors.md](cors.md).
+  happens regardless of your CORS headers — see [05-cors.md](05-cors.md).
 - **CSP is not a CSRF defense either.** Different problem — the request is
   genuine and no script is injected, so there is nothing for
-  [csp.md](csp.md) to block.
+  [02-csp.md](02-csp.md) to block.
 
 ---
 
-See [clickjacking.md](clickjacking.md) for clickjacking — the other way an
+See [04-clickjacking.md](04-clickjacking.md) for clickjacking — the other way an
 attacker gets an action performed as you.

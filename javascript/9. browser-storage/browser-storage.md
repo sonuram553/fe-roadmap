@@ -63,7 +63,7 @@ And this is what happened:
 
 The server got every cookie on the last request, including the two the page set itself. Nobody wrote code to send them. That is lovely for a login session and wasteful for everything else: every cookie rides along on every request to that site, images and scripts included. So cookies should stay small (browsers cap each one at about 4 KB) and should only hold things the server needs to see.
 
-`sid` never showed up in `document.cookie`. It was marked `HttpOnly`, which means the browser keeps it and sends it but refuses to hand it to JavaScript. The guest can't read the slip; only the doorman can. If an attacker manages to run a script on the page ([xss.md](../../node/web-security/xss.md)), they still can't steal the session id. That is why session cookies should always be `HttpOnly`, and why [jwt-auth.md](../../node/jwt-auth.md) argues for keeping tokens in one rather than in `localStorage`.
+`sid` never showed up in `document.cookie`. It was marked `HttpOnly`, which means the browser keeps it and sends it but refuses to hand it to JavaScript. The guest can't read the slip; only the doorman can. If an attacker manages to run a script on the page ([01-xss.md](../../node/web-security/01-xss.md)), they still can't steal the session id. That is why session cookies should always be `HttpOnly`, and why [jwt-auth.md](../../node/jwt-auth.md) argues for keeping tokens in one rather than in `localStorage`.
 
 `document.cookie` is an odd API. Reading it gives one long string of `name=value` pairs that you have to split yourself. Writing to it doesn't replace that string; it sets or updates *one* cookie, with its options after semicolons. To delete a cookie you set it again with an expiry in the past:
 
@@ -75,7 +75,7 @@ document.cookie = 'fontSize=; path=/; max-age=0';
 after deleting fontSize: "theme=dark; lang=en"
 ```
 
-The options control when the slip is shown. `Max-Age` (or `Expires`) decides how long it lasts; without one, it is a *session cookie* that goes when the browser closes. `Secure` means only send it over HTTPS. `SameSite` decides whether it goes along on requests that start from *other* sites, which is the heart of CSRF protection ([csrf.md](../../node/web-security/csrf.md)).
+The options control when the slip is shown. `Max-Age` (or `Expires`) decides how long it lasts; without one, it is a *session cookie* that goes when the browser closes. `Secure` means only send it over HTTPS. `SameSite` decides whether it goes along on requests that start from *other* sites, which is the heart of CSRF protection ([03-csrf.md](../../node/web-security/03-csrf.md)).
 
 Then there is the exception promised in §1. Meera opened a tab on port 5402:
 

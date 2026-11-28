@@ -1,0 +1,9 @@
+{
+  "name": "cors-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A cross-origin console that reads a bank API under five CORS configurations",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

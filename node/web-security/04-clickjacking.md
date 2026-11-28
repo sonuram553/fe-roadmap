@@ -58,7 +58,7 @@ can catch it:
 | --- | --- |
 | `SameSite` cookies | the click happens *inside* your own frame — it's a same-site interaction as far as the cookie rules are concerned |
 | CSRF tokens | the framed page is your real page, so it carries your real, correctly-issued token |
-| CSP `script-src` | no script is injected; see [csp.md](csp.md) |
+| CSP `script-src` | no script is injected; see [02-csp.md](02-csp.md) |
 | Authentication | the session is the victim's own, and they are genuinely logged in |
 
 Every check answers "legitimate" — and each is answering *correctly*.
@@ -66,7 +66,7 @@ Authentication asks *who*; CSRF tokens ask *did this page issue this form*.
 Both are satisfied. The lie is one level up, in **what the user believed
 they were clicking**, and no header on the request records that.
 
-Compare [csrf.md](csrf.md): CSRF forges the *request*, clickjacking forges
+Compare [03-csrf.md](03-csrf.md): CSRF forges the *request*, clickjacking forges
 the *context the user is clicking in*. Both end with "the attacker's action
 runs as you," but only one of them is fixable at the request layer.
 
@@ -120,7 +120,7 @@ app.use((req, res, next) => {
 
 - **`frame-ancestors` is ignored in a `<meta>` tag.** It only works as an
   HTTP response header — one of the directives that makes `<meta>`-only CSP
-  delivery strictly weaker. See [csp.md](csp.md).
+  delivery strictly weaker. See [02-csp.md](02-csp.md).
 - **Frame-busting JavaScript is not a defense.** The classic
   `if (top !== self) top.location = self.location` is defeated by the
   `sandbox` attribute on the iframe, which can block top-level navigation
@@ -133,6 +133,6 @@ app.use((req, res, next) => {
 
 ---
 
-See [csrf.md](csrf.md) for forged requests, [xss.md](xss.md) for injected
-scripts, and [csp.md](csp.md) for the header that carries
+See [03-csrf.md](03-csrf.md) for forged requests, [01-xss.md](01-xss.md) for injected
+scripts, and [02-csp.md](02-csp.md) for the header that carries
 `frame-ancestors`.

@@ -1,0 +1,9 @@
+{
+  "name": "csrf-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Forged transfers from another site, with SameSite, CSRF tokens and POST-only to switch on",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
