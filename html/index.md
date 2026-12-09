@@ -28,19 +28,17 @@ Glossary: [glossary.md](glossary.md)
 2. How do you make a custom component (like a dropdown or modal) keyboard-accessible and screen-reader friendly using HTML/ARIA?
 3. What's the accessibility tree, and how does it differ from the DOM?
 
-**Browser Rendering & Parsing**
+**Browser Rendering & Parsing** — notes: [HTML to pixels](rendering/01-from-html-to-pixels.md) · [when the page changes](rendering/02-when-the-page-changes.md) · [malformed HTML](rendering/03-malformed-html.md) · [iframe sandbox](rendering/04-iframe-sandbox.md) · [iframe risks](rendering/05-iframe-risks.md)
 
 1. Walk through what happens between the browser receiving HTML and painting the page (parsing, DOM construction, CSSOM, render tree, layout, paint).
 2. How does the browser handle malformed/invalid HTML (tag soup, unclosed tags)? What's the error-recovery algorithm roughly doing?
 3. What's the difference between `iframe` sandboxing attributes, and what security risks do iframes introduce (clickjacking, etc.)?
 
-**Metadata & Misc**
+**Metadata & Misc** — notes: [meta viewport](metadata/01-meta-viewport.md) · [data attributes](metadata/02-data-attributes.md) · [shadow DOM](metadata/03-shadow-dom.md)
 
 1. What's the purpose of the `<meta viewport>` tag, and what happens without it on mobile?
 2. How do `data-*` attributes work, and when would you prefer them over classes or other means of storing state in the DOM?
 3. What's the Shadow DOM, and how does it relate to native HTML (e.g. how `<video>` controls or `<input type="date">` are implemented)?
 
 A few of these (Browser Rendering & Parsing 1 and 2, Metadata & Misc 3) tend to be the ones that actually separate senior candidates from mid-level — interviewers use them to probe whether you understand *why* HTML behaves the way it does, not just what the tags do.
-
-Want me to go deeper on any of these — like a full explanation of the rendering pipeline (Browser Rendering & Parsing 1), or a mock Q&A format you can rehearse with?
 
