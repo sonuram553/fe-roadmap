@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pinch-zoom test</title>
+    <style>
+      body {
+        margin: 0;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+
+      /* Plain position: fixed. Stays put on the layout viewport (the wall). */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 40px;
+        box-sizing: border-box;
+        padding: 0 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #b03a2e;
+        color: white;
+      }
+
+      main {
+        padding: 56px 16px 220px;
+      }
+
+      /* Moved by script so it always sits at the bottom of the visual viewport (the window). */
+      #panel {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        transform-origin: 0 0;
+        box-sizing: border-box;
+        padding: 8px 12px;
+        background: #1d3557;
+        color: white;
+        font:
+          13px/1.4 ui-monospace,
+          monospace;
+        white-space: pre;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Priya's Bakery</strong>
+      <span>Order now →</span>
+    </header>
+
+    <main>
+      <h1>Today's menu</h1>
+      <p>
+        Pinch to zoom in on this page, then move around it. Watch the red header
+        and the numbers in the blue panel.
+      </p>
+      <ul id="menu"></ul>
+    </main>
+
+    <div id="panel"></div>
+
+    <script>
+      const items = [
+        "Sourdough loaf",
+        "Seeded rye",
+        "Cinnamon bun",
+        "Almond croissant",
+        "Lemon tart",
+        "Focaccia",
+        "Brownie",
+        "Carrot cake",
+      ];
+      document.getElementById("menu").innerHTML = Array.from(
+        { length: 40 },
+        (_, i) =>
+          `<li>${items[i % items.length]} — £${(2 + (i % 7) * 0.75).toFixed(2)}</li>`,
+      ).join("");
+
+      const vv = window.visualViewport;
+      const header = document.querySelector("header");
+      const panel = document.getElementById("panel");
+
+      function update() {
+        panel.textContent = [
+          `zoom (visualViewport.scale)   ${vv.scale.toFixed(2)}`,
+          `innerWidth                    ${innerWidth}`,
+          `clientWidth                   ${document.documentElement.clientWidth}`,
+          `visualViewport.width          ${Math.round(vv.width)}`,
+          `visualViewport.height          ${Math.round(vv.height)}`,
+          `header width                  ${Math.round(header.getBoundingClientRect().width)}`,
+          `visualViewport.offsetLeft     ${Math.round(vv.offsetLeft)}`,
+          `visualViewport.offsetTop      ${Math.round(vv.offsetTop)}`,
+        ].join("\n");
+
+        // Undo the zoom on the panel, then move it to the bottom of the visible part of the page.
+        const top = vv.offsetTop + vv.height - panel.offsetHeight / vv.scale;
+        panel.style.transform = `translate(${vv.offsetLeft}px, ${top}px) scale(${1 / vv.scale})`;
+      }
+
+      vv.addEventListener("resize", update);
+      vv.addEventListener("scroll", update);
+      addEventListener("resize", update);
+      update();
+    </script>
+  </body>
+</html>
